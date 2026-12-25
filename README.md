@@ -14,7 +14,7 @@
 | :--- | :--- | :--- |
 | **Windows x64（安装版，推荐）** | `Beam-Setup-1.1.0-x64.exe` | 含 Session 0 系统服务（支持开机自启、UAC 与锁屏穿透、`Ctrl+Alt+Del`），兼容 Windows 8 / Server 2012 R2 / Win10 / Win11 |
 | **Windows x64（绿色便携版）** | `Beam-1.1.0-windows-x64-portable.zip` | 解压即用，零 VC++ / Qt 运行时依赖（全静态 `/MT` 编译） |
-| **macOS（Apple Silicon 双向桌面端）** | `Beam-1.1.0-macos-arm64.dmg` | 原生 AppKit + VideoToolbox + Metal / ScreenCaptureKit 薄壳，由 `libbeam_core` 驱动（ad-hoc 签名校验通过） |
+| **macOS（Universal 2 双向桌面端）** | `Beam-1.1.0-macos-universal.dmg` | Universal 2（Apple Silicon + Intel，兼容 macOS 12.3+）原生 AppKit + VideoToolbox + Metal / ScreenCaptureKit 薄壳，由 `libbeam_core` 驱动（内置 `Beam.app` 与 `Applications` 快捷安装入口，ad-hoc 签名校验通过） |
 | **Linux x86_64（便携版 / Debian）** | `Beam-1.1.0-linux-x86_64-portable.tar.gz`、`beam_1.1.0_amd64.deb` | 原生薄壳 + `libbeam_core.so`（VA-API/OpenH264 + X11/Wayland + PipeWire/PulseAudio） |
 | **Android（含鸿蒙 3/4 主控）** | `Beam-1.1.0-android-unsigned.apk`（若配置签名密钥则为 `Beam-1.1.0-android.apk`） | 原生 Kotlin / Jetpack Compose + JNI + MediaCodec → SurfaceView 零拷贝解码 |
 | **iOS / iPadOS（核心二进制库）** | `Beam-1.1.0-ios-xcframework.zip` | 自包含静态 `BeamCore.xcframework`（含公开 C11 ABI 头文件 `beam_core.h`，零私有实现源码；受 Apple 平台签名限制未直接附带免签 `.ipa`） |
@@ -23,7 +23,7 @@
 > **HarmonyOS NEXT 说明**：纯血鸿蒙 5.0+ 客户端 `.hap` 需在华为 DevEco Studio / OHOS NDK 环境下构建签名，未随 GitHub Actions 公开产物直接分发。
 
 ### 全平台生态覆盖（v1.1.0 / M1–M3）
-- **桌面端双向交叉互控（3×3）**：Windows 全版本（主控 + 被控 + Service）、macOS（Apple Silicon）、Linux（X11 / Wayland）
+- **桌面端双向交叉互控（3×3）**：Windows 全版本（主控 + 被控 + Service）、macOS（Universal 2：Apple Silicon + Intel，macOS 12.3+）、Linux（X11 / Wayland）
 - **移动端单向主控**：Android（含鸿蒙 3/4，MediaCodec → SurfaceView）、iOS / iPadOS（`BeamCore.xcframework` + VideoToolbox + AVSampleBufferDisplayLayer）、HarmonyOS NEXT（ArkUI + Node-API + AVCodec → XComponent）
 - **统一纯 C11 核心库**：全端共享 `libbeam_core`（Noise_IK、六级多路径 P2P、RS-FEC、Mbed TLS / Schannel TLS 443、`supports_ltr_rfi` 自适应恢复与 USB HID 键码映射）
 
@@ -48,7 +48,7 @@
   ```
 - **macOS**：
   ```bash
-  shasum -a 256 Beam-1.1.0-macos-arm64.dmg
+  shasum -a 256 Beam-1.1.0-macos-universal.dmg
   ```
 - **Linux**：
   ```bash

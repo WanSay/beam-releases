@@ -12,7 +12,7 @@
 
 ### 全平台发行矩阵
 - **Windows x64（安装版与绿色便携版）**：`Beam-Setup-1.1.0-x64.exe`、`Beam-1.1.0-windows-x64-portable.zip`（含 Session 0 系统服务，支持开机自启、UAC 与锁屏穿透及 `Ctrl+Alt+Del`；兼容 Windows 8 / Server 2012 R2 / Windows 10 / Windows 11）。
-- **macOS（Apple Silicon 双向桌面端）**：`Beam-1.1.0-macos-arm64.dmg`（原生 AppKit + VideoToolbox + Metal / ScreenCaptureKit 薄壳）。
+- **macOS（Universal 2 双向桌面端）**：`Beam-1.1.0-macos-universal.dmg`（Apple Silicon + Intel 双架构 Universal 2，兼容 macOS 12.3+，内置 `Beam.app` 与 `Applications` 拖拽安装入口，原生 AppKit + VideoToolbox + Metal / ScreenCaptureKit 薄壳）。
 - **Linux x86_64（便携版与 Debian 安装包）**：`Beam-1.1.0-linux-x86_64-portable.tar.gz`、`beam_1.1.0_amd64.deb`（VA-API / OpenH264 + X11 / Wayland + PipeWire / PulseAudio）。
 - **Android（含鸿蒙 3/4 主控）**：`Beam-1.1.0-android-unsigned.apk`（或已签名 `Beam-1.1.0-android.apk`，支持 `arm64-v8a` 与 `armeabi-v7a`，MediaCodec → SurfaceView 零拷贝硬件解码）。
 - **iOS / iPadOS（二进制核心库）**：`Beam-1.1.0-ios-xcframework.zip`（自包含静态 `BeamCore.xcframework`，覆盖真机 `arm64` 与模拟器 `arm64`/`x86_64`；受 Apple 平台签名限制未直接提供免签 `.ipa`）。
@@ -24,6 +24,7 @@
 - **自适应抗丢包与画质恢复**：针对支持长参考帧的硬件编码器保持 0-IDR 精准帧修复，对不支持长参考帧的编码后端自动启用带冷却窗口的限频关键帧恢复，避免网络抖动时画质雪崩。
 - **跨桌面键鼠映射**：补齐 Windows / macOS / Linux / Android / HarmonyOS 键码双向映射，支持 `Cmd ↔ Ctrl` 智能互换与跨端自然滚动策略。
 - **脱敏诊断导出**：所有平台均支持导出脱敏诊断包，自动抹除访问密码、密钥与设备标识，且绝不截屏。
+- **配置持久化与安装包兼容性加固**：修复 Windows 11 服务托管与中文用户名场景下配置无法保存的问题（全链路 UTF-8 原子写入 + Session 0 控制管道安全代理同步）；macOS DMG 升级为 Universal 2（`arm64` + `x86_64`，`macOS 12.3+`）标准拖拽安装镜像，彻底消除旧版系统与 Intel 机型的灰色禁止符号问题。
 
 ---
 
