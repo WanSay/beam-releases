@@ -1,35 +1,44 @@
 # 变更日志（官方二进制发行版）
 
-当前版本：**1.1.0**（2026-12-21，文件版本 1.1.0.0）。
+当前版本：**1.1.0**（2026-12-29，文件版本 1.1.0.0）。
 
 > 本文件面向公开二进制分发仓库 `WanSay/beam-releases`，仅记录用户可见的功能更新、兼容范围与发行产物说明。许可协议见 [EULA.md](EULA.md)，第三方开源许可声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ---
 
-## 1.1.0 — 2026-12-21
+## 1.1.0 — 2026-12-29
 
-文件版本 1.1.0.0。全量交付跨平台核心库与全端原生客户端体系。
+文件版本 1.1.0.0。全平台商用消费级升级与完整跨平台发行。
 
 ### 全平台发行矩阵
-- **Windows x64（安装版与绿色便携版）**：`Beam-Setup-1.1.0-x64.exe`、`Beam-1.1.0-windows-x64-portable.zip`（含 Session 0 系统服务，支持开机自启、UAC 与锁屏穿透及 `Ctrl+Alt+Del`；兼容 Windows 8 / Server 2012 R2 / Windows 10 / Windows 11）。
-- **macOS（Universal 2 双向桌面端）**：`Beam-1.1.0-macos-universal.pkg`（推荐，Apple Silicon + Intel 双架构 Universal 2，兼容 macOS 12.3+，自动安装 `/Applications/Beam.app` 并注册 Aqua `LaunchAgent` 菜单栏后台常驻服务）与 `Beam-1.1.0-macos-universal.dmg`（免安装拖拽镜像）。
-- **Linux x86_64（Debian 安装包与便携版）**：`beam_1.1.0_amd64.deb`、`Beam-1.1.0-linux-x86_64-portable.tar.gz`（双击桌面图标直入 SDL2 图形启动器，内置静态 OpenH264 编解码兜底 + VA-API + X11/Wayland + PipeWire/PulseAudio，`.deb` 与便携包均支持 `systemd --user` 后台被控服务与 `install-beam-user-service` 一键注册）。
-- **Android（含鸿蒙 3/4 主控）**：`Beam-1.1.0-android.apk`（正式签名）或 `Beam-1.1.0-android-selfsigned.apk`（未配置发布密钥时的 CI 自签名可安装版，支持 `arm64-v8a` 与 `armeabi-v7a`，MediaCodec → SurfaceView 零拷贝硬件解码与自动 H.264 降级）。
-- **iOS / iPadOS（未签名安装包与二进制核心库）**：`Beam-1.1.0-ios-unsigned.ipa`（arm64 原生 SwiftUI 主控端，支持 AltStore / Sideloadly / 开发者证书重签侧载）与 `Beam-1.1.0-ios-xcframework.zip`（自包含静态 `BeamCore.xcframework`，覆盖真机 `arm64` 与模拟器 `arm64`/`x86_64`）。
-- **HarmonyOS NEXT（未签名安装包）**：`Beam-1.1.0-ohos-unsigned.hap`（`arm64-v8a` 原生 ArkUI + Node-API 主控端，内置自包含静态 `libbeam_core` + `libbeam_napi.so`，支持 DevEco Studio / 鸿蒙签名工具重签安装）。
-- **跨平台自建服务端（Rust）**：`beam-server-1.1.0-linux-x86_64.tar.gz`、`beam-server-1.1.0-macos-x86_64.tar.gz`、`beam-server-1.1.0-macos-arm64.tar.gz`、`beam-server-1.1.0-windows-x86_64.zip`。
 
-### 核心能力升级
-- **统一跨平台内核与安全传输**：全端共享统一核心库，强制 `Noise_IK` 端到端加密；非 Windows 平台原生支持基于 Mbed TLS 3.6.2 LTS 的 TLS 443 隧道与严格证书指纹校验；Windows 继续采用零外部依赖 Schannel。
-- **自适应抗丢包与画质恢复**：针对支持长参考帧的硬件编码器保持 0-IDR 精准帧修复，对不支持长参考帧的编码后端自动启用带冷却窗口的限频关键帧恢复，避免网络抖动时画质雪崩。
-- **跨桌面键鼠映射**：补齐 Windows / macOS / Linux / Android / HarmonyOS 键码双向映射，支持 `Cmd ↔ Ctrl` 智能互换与跨端自然滚动策略。
-- **全平台功能齐平（Section 7 能力全量补实）**：
-  - Windows / macOS / Linux / Android / iOS / HarmonyOS NEXT 全端统一补齐：画质与帧率预设（流畅/均衡/原画/电竞）实时调节、音频静音与仅观看门控、远端系统动作（锁屏/重启/任务管理器/防窥黑屏/切换输入法等）、剪贴板 HID 键入、带 SHA-256 校验与断点取消的双向文件传输、NAT 遥测与一键 P2P 直连升级（热切后服务端主动释放盲中继槽位）、目标设备别名/收藏置顶/Wake-on-LAN 远程唤醒与局域网设备发现。
-  - Windows 被控端支持无 IDD 驱动纯应用层防窥幕布（幕布覆盖本机屏幕同时保持远程清晰采集）；macOS / Linux / Android / iOS / HarmonyOS NEXT 均补齐对应原生交互与打包闭环。
-- **脱敏诊断导出**：所有平台均支持导出脱敏诊断包，自动抹除访问密码、密钥与设备标识，且绝不截屏。
-- **配置持久化、网络自愈与音频/光标体验加固**：
-  - 切换自建信令地址时核心层自动原子清理残留官方中继/SNI/证书 Pin，切回官方地址时自动补全默认 SSOT；长驻 Host 支持休眠唤醒与切网后的公网地址/中继 DNS 自愈重探；Host 音频输入支持 44.1 kHz 等任意采样率流式重采样至 48 kHz 消除变调；全端统一标准光标枚举对齐。
-  - 修复 Windows 11 服务托管与中文用户名场景下配置无法保存的问题（全链路 UTF-8 原子写入 + Session 0 控制管道安全代理同步）；macOS `.pkg` + Aqua `LaunchAgent` 后台模式隐藏 Dock 图标并完整展示 16 位访问密码、支持即时刷新密码生效；iOS 支持 `AVAudioSession(.playback)`、前后台切换自动恢复解码层并请求关键帧及 iPad 物理键盘透传；Android 补齐应用图标、解码异常容错与可直接安装的 APK 签名策略。
+#### 直接安装包（开箱即用 / Direct Install）
+- **Windows x64（安装版与绿色便携版）**：`Beam-Setup-1.1.0-x64.exe`、`Beam-1.1.0-windows-x64-portable.zip`（含 Session 0 系统服务，支持开机自启、UAC 与锁屏穿透及 `Ctrl+Alt+Del`；兼容 Windows 8 / Server 2012 R2 / Windows 10 / Windows 11）。
+- **macOS（Universal 2 双向桌面端）**：`Beam-1.1.0-macos-universal.pkg`（推荐，Apple Silicon + Intel 双架构 Universal 2，兼容 macOS 12.3+，禁止包重定位确保安装至 `/Applications/Beam.app`，自动注册 Aqua `LaunchAgent` 菜单栏后台常驻服务并附带一键卸载工具）与 `Beam-1.1.0-macos-universal.dmg`（带拖拽引导背景与卸载工具的免安装镜像）。
+- **Linux x86_64（单文件 AppImage 与 Debian 安装包）**：`Beam-1.1.0-linux-x86_64.AppImage`（真正单文件可执行 AppImage，兼顾老发行版 glibc 兼容）与 `beam_1.1.0_amd64.deb`（含 `systemd --user` 后台被控服务与卸载自动清理）。
+- **Android（含鸿蒙 3/4 主控）**：`Beam-1.1.0-android.apk`（固定发布密钥签名，支持覆盖升级；未配置发布密钥时为 `Beam-1.1.0-android-selfsigned.apk`；清理 `.apk.idsig` 副产物，支持 `arm64-v8a` 与 `armeabi-v7a`）。
+
+#### 自签侧载包（需自行重签安装 / Sideload & Self-Sign）
+- **iOS / iPadOS（未签名安装包）**：`Beam-1.1.0-ios-unsigned.ipa`（arm64 原生 SwiftUI 主控端，支持 AltStore / Sideloadly / Xcode / 开发者证书重签侧载；已移除开发副产物 `ios-xcframework.zip`）。
+- **HarmonyOS NEXT（未签名安装包）**：`Beam-1.1.0-ohos-unsigned.hap`（`arm64-v8a` 原生 ArkUI + Node-API 主控端，内置自包含静态 `libbeam_core` + `libbeam_napi.so`，支持 DevEco Studio / 鸿蒙签名工具重签安装）。
+
+#### 跨平台自建服务端（Rust）
+- `beam-server-1.1.0-linux-x86_64.tar.gz`、`beam-server-1.1.0-macos-x86_64.tar.gz`、`beam-server-1.1.0-macos-arm64.tar.gz`、`beam-server-1.1.0-windows-x86_64.zip`。
+
+### 商用消费级核心升级
+- **全平台操控底盘做实**：
+  - 根治跨端控制 macOS 被控端时因逻辑点/像素/归一化坐标系不一致导致「只能点到左上角苹果图标、其余区域不可达」的硬伤；协议新增自描述归一化坐标标志位，Windows / macOS / Linux / 移动端全向控制精准可达。
+  - Windows / macOS / Linux 补齐侧键（X1/X2）、仅观看模式输入拦截、跨屏多显示器坐标精准路由与中英/深浅色主题联动。
+- **全平台消费级界面统一**：
+  - 全端彻底淘汰工程调试界面，切换为一致的正式用户界面，移除内部技术标签，OSD 默认关闭。
+  - Windows / macOS / Linux 远程控制窗口取消下方独立工具栏，与顶部标题栏合二为一做成一体化自定义标题栏（保留拖动区与窗口控制按钮），原有功能控件收敛至 1–3 个精简下拉菜单且层级至多三级，把空间还给远程画面。
+  - 全端按系统语言自动适配中文/英文，颜色方案跟随主窗体同步变化。
+- **移动端体验全面补齐（Android / iOS / HarmonyOS NEXT）**：
+  - 补齐横屏沉浸模式与右上角可折叠悬浮工具栏、1×–4× 捏合缩放与放大后平移精准逆映射、快速双击防吞抬起、以及原生实时中文拼音输入法上屏（Android `BaseInputConnection`、iOS 完整 `UITextInput`、HarmonyOS NEXT 实时 IME 代理）。
+  - 修复 Android MediaCodec 并发锁与关键帧门控、iOS AVAudioSession 重复配置与路由恢复、HarmonyOS NEXT XComponent 画面拉伸与 NAPI 生命周期安全问题。
+- **统一跨平台内核与安全传输**：
+  - 全端共享 `libbeam_core`，强制 `Noise_IK` 端到端加密；非 Windows 平台采用 Mbed TLS 3.6.2 LTS TLS 443 隧道与严格证书指纹校验，Windows 保持零依赖 Schannel。
+  - 自适应抗丢包（支持 LTR 硬件编码器 0-IDR 修复，不支持时限频关键帧恢复）、双向文件传输（SHA-256 校验）、脱敏诊断导出（绝不截屏）。
 
 ---
 
